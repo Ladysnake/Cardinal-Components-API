@@ -85,7 +85,7 @@ public interface AutoSyncedComponent extends CardinalComponent, ComponentPacketW
     @Override
     default void writeSyncPacket(RegistryFriendlyByteBuf buf, ServerPlayer recipient) {
         try (var errorReporter = new ProblemReporter.ScopedCollector(ComponentsInternals.LOGGER)) {
-            TagValueOutput writeView = TagValueOutput.createWithContext(errorReporter, buf.registryAccess());
+            TagValueOutput writeView = TagValueOutput.createWithContext(errorReporter, buf.registries());
             this.writeData(writeView);
             buf.writeNbt(writeView.buildResult());
         }
@@ -105,7 +105,7 @@ public interface AutoSyncedComponent extends CardinalComponent, ComponentPacketW
         CompoundTag tag = buf.readNbt();
         if (tag != null) {
             try (var errorReporter = new ProblemReporter.ScopedCollector(ComponentsInternals.LOGGER)) {
-                this.readData(TagValueInput.create(errorReporter, buf.registryAccess(), tag));
+                this.readData(TagValueInput.create(errorReporter, buf.registries(), tag));
             }
         }
     }

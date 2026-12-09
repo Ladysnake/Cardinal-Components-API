@@ -2,7 +2,7 @@ import com.github.breadmoirai.githubreleaseplugin.GithubReleaseExtension
 import java.net.URI
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17-SNAPSHOT"
+    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT"
     id("io.github.ladysnake.chenille") version "0.18.0"
 }
 
@@ -119,7 +119,6 @@ tasks.javadoc {
         links(
             "https://guava.dev/releases/21.0/api/docs/",
             "https://docs.oracle.com/en/java/javase/21/docs/api/",
-            "https://jenkins.liteloader.com/job/Mixin/javadoc/",
             "https://logging.apache.org/log4j/2.x/javadoc/log4j-api/",
         )
         // Disable the crazy super-strict doclint tool in Java 8

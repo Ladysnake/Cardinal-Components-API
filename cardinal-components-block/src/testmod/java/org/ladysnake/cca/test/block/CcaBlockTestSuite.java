@@ -67,7 +67,7 @@ public class CcaBlockTestSuite {
     private static void readBeData(GameTestHelper ctx, BlockEntity blockEntity, CompoundTag nbt) {
         ProblemReporter.Collector errorReporter = new ProblemReporter.Collector(blockEntity.problemPath());
         blockEntity.loadWithComponents(TagValueInput.create(errorReporter, ctx.getLevel().registryAccess(), nbt));
-        if (!errorReporter.isEmpty()) {
+        if (errorReporter.hasErrors()) {
             ctx.fail(Component.literal(errorReporter.getTreeReport()));
         }
     }

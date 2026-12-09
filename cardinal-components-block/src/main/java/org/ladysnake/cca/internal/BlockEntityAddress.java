@@ -23,7 +23,6 @@
 package org.ladysnake.cca.internal;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -39,7 +38,7 @@ public record BlockEntityAddress(
 ) {
 
     public static final StreamCodec<RegistryFriendlyByteBuf, BlockEntityAddress> CODEC = StreamCodec.composite(
-        ByteBufCodecs.idMapper(BuiltInRegistries.BLOCK_ENTITY_TYPE), BlockEntityAddress::beType,
+        ByteBufCodecs.registry(Registries.BLOCK_ENTITY_TYPE), BlockEntityAddress::beType,
         BlockPos.STREAM_CODEC, BlockEntityAddress::bePos,
         ResourceKey.streamCodec(Registries.DIMENSION), BlockEntityAddress::worldKey,
         BlockEntityAddress::new

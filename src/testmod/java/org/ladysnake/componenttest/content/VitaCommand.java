@@ -26,6 +26,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -35,7 +36,7 @@ public final class VitaCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("ccatest")
             .then(Commands.literal("set")
-                .then(Commands.argument("amount", IntegerArgumentType.integer())
+                .then(Commands.argument("amount", IntegerArgument.integer())
                     .executes(context -> {
                         Vita.get(context.getSource().getLevel()).setVitality(IntegerArgumentType.getInteger(context, "amount"));
                         context.getSource().sendSuccess(() -> Component.nullToEmpty("success!"), false);

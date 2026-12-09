@@ -23,13 +23,14 @@
 package org.ladysnake.componenttest.content;
 
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ZombieRenderer;
 import net.minecraft.network.chat.Component;
 
 public final class CCATestClient {
     public static void clientInit() {
-        EntityRendererRegistry.register(CardinalComponentsTest.VITALITY_ZOMBIE, ZombieRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CardinalComponentsTest.VITALITY_ZOMBIE, ZombieRenderer::new);
         ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) ->
             TestComponents.ALT_VITA.maybeGet(stack).ifPresent(vita -> lines.add(Component.translatable("componenttest:tooltip.vitality.native", vita.getVitality())))
         );
